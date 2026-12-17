@@ -209,6 +209,23 @@ a{color:inherit}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px
 .facts b{display:block;font:400 clamp(1.6rem,3vw,2.3rem) var(--disp);color:#d9e84a;line-height:1.1}
 .facts span{display:block;font-size:.92rem;margin-top:4px;opacity:.9}
 .p-open .next{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
+.p-open>*{position:relative;z-index:1}
+.p-open>.bgart{position:absolute;z-index:0;right:10px;top:50%;width:min(600px,48%);height:auto;transform:translateY(-50%);opacity:.45;pointer-events:none}
+.bgart *{fill:none;stroke:#f6f1e9;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.bgart .fill{fill:#f6f1e9;stroke:none}.bgart .thin{stroke-width:2.5}.bgart .ground{stroke-width:3;stroke-dasharray:2 14;opacity:.7}
+.bgart .ballg{fill:#d9e84a;stroke:none}.bgart .ballseam{stroke:#183641;stroke-width:2.5}
+.bgart .wheel{transform-origin:250px 200px;animation:spin 5s linear infinite}
+.bgart .caster{transform-origin:395px 252px;animation:spin 1.6s linear infinite}
+.bgart .chair{animation:roll 3s ease-in-out infinite}
+.bgart .swing{transform-origin:0 0;animation:swing 3s cubic-bezier(.5,0,.2,1) infinite}
+.bgart .ball{animation:ball 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes roll{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
+@keyframes swing{0%,50%{transform:rotate(-80deg)}76%{transform:rotate(22deg)}100%{transform:rotate(-80deg)}}
+@keyframes ball{0%{transform:translate(590px,70px);opacity:0}6%{opacity:1}30%{transform:translate(520px,252px)}58%{transform:translate(445px,120px)}76%{transform:translate(402px,86px)}100%{transform:translate(610px,10px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bgart *{animation:none!important}.bgart .ball{transform:translate(445px,120px)}}
+@media(max-width:760px){.p-open>:not(.bgart){max-width:none!important}.p-open>.bgart{width:118%;top:6px;right:-28%;transform:none;opacity:.2}}
+.p-open>:not(.bgart){max-width:min(620px,56%)}.p-open .facts{grid-template-columns:1fr 1fr}
 .p-open .next p{margin:0}.p-open .btn{background:var(--cream);color:#183641}
 @media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.p-open .next .btn{width:100%}}
 @media(max-width:760px){.po{grid-column:1/-1!important;min-height:280px}}
@@ -227,7 +244,19 @@ a{color:inherit}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px
     <article class="po p-sport"><em>Tennis, hockey…</em><h3 data-nl="Eerste rij">Aux premières loges</h3><p data-nl="In het weekend volgen we het ritme van de wedstrijden.">Le week-end, on vit au rythme des matchs.</p>
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#d9e84a"/><path d="M30 42C92 68 92 132 30 158M170 42C108 68 108 132 170 158" fill="none" stroke="#f6f1e9" stroke-width="9"/></svg></article>
     <article class="po p-beer"><em data-nl="Van hier">D'ici</em><h3 data-nl="Lokale bieren, koud getapt">Bières locales, servies bien fraîches</h3><p data-nl="Van twee familiebrouwerijen: Lefebvre en Silly.">Deux brasseries familiales : Lefebvre et Silly.</p></article>
-    <article class="po p-open" id="belgian-open"><div><em data-nl="Rolstoeltennis op wereldniveau">Tennis en fauteuil, niveau mondial</em><h3>Belgian Open</h3>
+    <article class="po p-open" id="belgian-open"><svg class="bgart" viewBox="0 0 640 300" aria-hidden="true" focusable="false">
+      <line class="ground" x1="0" y1="274" x2="640" y2="274"/>
+      <g class="chair">
+        <g class="wheel"><circle cx="250" cy="200" r="70"/><circle class="thin" cx="250" cy="200" r="60"/><path class="thin" d="M250 140v120M190 200h120M207.6 157.6l84.8 84.8M292.4 157.6l-84.8 84.8M220 148l60 104M280 148l-60 104M198 170l104 60M302 170l-104 60"/></g>
+        <path d="M205 120l6 50h154l30 55M250 170v30M165 258h60M211 170l-40 88"/>
+        <g class="caster"><circle cx="395" cy="252" r="18"/><path class="thin" d="M395 234v36M377 252h36"/></g>
+        <path style="stroke-width:26" d="M226 160l14-56"/><circle class="fill" cx="242" cy="68" r="20"/>
+        <path style="stroke-width:15" d="M345 162l40 56"/><path style="stroke-width:11" d="M242 108l68 8"/>
+        <g transform="translate(310 116)"><g class="swing"><path d="M0 0h46"/><ellipse cx="82" cy="0" rx="36" ry="25"/><path class="thin" d="M60 -20v40M76 -24v48M92 -24v48M108 -16v32M50 -8h64M48 4h66M54 14h56"/></g></g>
+      </g>
+      <g class="ball"><circle class="ballg" r="14"/><path class="ballseam" d="M-9 -6c6 4 6 8 0 12M9 -6c-6 4-6 8 0 12"/></g>
+    </svg>
+<div><em data-nl="Rolstoeltennis op wereldniveau">Tennis en fauteuil, niveau mondial</em><h3>Belgian Open</h3>
       <p class="lead" data-nl="Sinds twee jaar organiseert onze tennisclub de Belgian Open, een van de grote rolstoeltennistoernooien. Elke zomer komen topatleten uit alle hoeken van de wereld naar Edingen, op de site van de Nautisport.">Depuis deux ans, notre club de tennis accueille le Belgian Open, l’un des grands tournois de tennis en fauteuil roulant. Chaque été, des athlètes de haut niveau venus des quatre coins du monde jouent à Enghien, sur le site du Nautisport.</p></div>
       <ul class="facts">
         <li><b data-nl="± 20 landen">± 20 pays</b><span data-nl="vertegenwoordigd in 2026">représentés en 2026</span></li>
