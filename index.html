@@ -198,6 +198,29 @@ a{color:inherit}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px
 .po{border-radius:22px;padding:28px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;overflow:hidden}
 .po h3{font-size:clamp(2rem,4vw,3.2rem)}.po em{font-size:1.35rem}
 .p-night{grid-column:span 7;color:var(--cream);background:radial-gradient(circle at 80% 15%,rgba(255,196,120,.75),transparent 28%),repeating-linear-gradient(115deg,transparent 0 34px,rgba(255,190,100,.1) 34px 37px),var(--caramel)}
+
+.p-night>*{position:relative;z-index:1}
+.p-night>.nightart{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none}
+.nightart *{fill:none;stroke:#2a1408;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.nightart .f{fill:#2a1408;stroke:none}.nightart .rim{stroke:#ffd27a;stroke-width:3}
+.nightart .beam{stroke:none;opacity:.38;animation:beam 5s ease-in-out infinite alternate}
+.nightart .ball{animation:sway 6s ease-in-out infinite alternate}.nightart .sp{stroke:#ffd27a;stroke-width:2;opacity:.8}
+.nightart .disc{animation:spin 2.2s linear infinite}
+.nightart .eq path{stroke:#ffd27a;stroke-width:5;transform-box:fill-box;transform-origin:50% 100%;animation:eq .5s ease-in-out infinite alternate}
+.nightart .eq path:nth-child(2){animation-delay:-.15s}.nightart .eq path:nth-child(3){animation-delay:-.3s}.nightart .eq path:nth-child(4){animation-delay:-.07s}
+.nightart .dn{animation:bob .7s ease-in-out infinite alternate}.nightart .dn.d2{animation-duration:.55s;animation-delay:-.2s}.nightart .dn.d3{animation-duration:.85s;animation-delay:-.4s}
+.nightart .arm{transform-origin:0 -48px;animation:armL .6s ease-in-out infinite alternate}
+.nightart .armD1{transform-origin:540px 214px;animation:dj1 .5s ease-in-out infinite alternate}.nightart .armD2{transform-origin:540px 214px;animation:dj1 .5s ease-in-out infinite alternate-reverse}
+.nightart .dj{animation:bob .5s ease-in-out infinite alternate}
+@keyframes beam{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1.3)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@keyframes dj1{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes armL{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@media(prefers-reduced-motion:reduce){.nightart *{animation:none!important}}
+.p-night>:not(.nightart){max-width:min(430px,56%)}
+@media(max-width:760px){.p-night>:not(.nightart){max-width:none}.p-night>.nightart{opacity:.45}}
 .p-sport{grid-column:span 5;background:#2f4a2c;color:var(--cream)}
 .p-sport svg{position:absolute;right:-30px;bottom:-30px;width:200px;opacity:.95}
 .p-beer{grid-column:1/-1;color:var(--cream);background:linear-gradient(90deg,rgba(39,20,10,.92),rgba(39,20,10,.45)),url(img/beers.webp) center/cover}
@@ -239,7 +262,17 @@ a{color:inherit}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px
     <figure><img src="img/terrace.webp" srcset="img/terrace-s.webp 480w, img/terrace.webp 1100w" sizes="(max-width:760px) 92vw, 640px" width="1100" height="733" loading="lazy" decoding="async" alt="La terrasse au-dessus des terrains de tennis" data-alt-nl="Het terras boven de tennisvelden" width="1100" height="733"><figcaption data-nl="Het terras">La terrasse</figcaption></figure>
   </div>
   <div class="posters">
-    <article class="po p-night"><em data-nl="Dansavonden">Soirées dansantes</em><h3>AFTER BALL</h3><p data-nl="Muziek, licht en happy hour. De data verschijnen op <a href='https://www.instagram.com/theballenghien/' target='_blank' rel='noopener' style='color:inherit'>Instagram</a>.">Du son, des lumières et un happy hour. Les dates sont annoncées sur <a href="https://www.instagram.com/theballenghien/" target="_blank" rel="noopener" style="color:inherit">Instagram</a>.</p></article>
+    <article class="po p-night"><svg class="nightart" viewBox="0 0 700 340" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<g class="beams"><polygon class="beam" style="transform-origin:130px 0;animation-delay:0s;fill:#fff1d6" points="123,0 137,0 200,340 60,340"/><polygon class="beam" style="transform-origin:330px 0;animation-delay:-1.3s;fill:#ffb35c" points="323,0 337,0 400,340 260,340"/><polygon class="beam" style="transform-origin:520px 0;animation-delay:-2.4s;fill:#ff8f6b" points="513,0 527,0 590,340 450,340"/><polygon class="beam" style="transform-origin:650px 0;animation-delay:-0.7s;fill:#fff1d6" points="643,0 657,0 720,340 580,340"/></g>
+<g class="ball" style="transform-origin:470px 0"><path d="M470 0V34" stroke-width="2"/><circle class="f" cx="470" cy="52" r="20"/><path class="sp" d="M452 46h36M451 56h38M456 66h28M470 34v36" /></g>
+<g class="dj"><circle class="f" cx="540" cy="190" r="13"/><path d="M540 203V248"/><path d="M526 188a14 14 0 0 1 28 0" stroke-width="4"/><circle class="f" cx="526" cy="192" r="5"/><circle class="f" cx="554" cy="192" r="5"/>
+<g class="armD1"><path d="M540 214L508 244"/></g><g class="armD2"><path d="M540 214L574 244"/></g></g>
+<rect class="f" x="470" y="244" width="140" height="74" rx="8"/>
+<g class="disc" style="transform-origin:505px 250px"><circle cx="505" cy="250" r="19" class="rim"/><path class="rim" d="M505 233v34"/></g>
+<g class="disc" style="transform-origin:575px 250px"><circle cx="575" cy="250" r="19" class="rim"/><path class="rim" d="M575 233v34"/></g>
+<g class="eq"><path d="M528 292v-12" /><path d="M538 292v-20"/><path d="M548 292v-9"/><path d="M558 292v-17"/></g>
+<g transform="translate(372 318)"><g class="dn d1"><circle class="f" cx="0" cy="-70" r="12"/><path d="M0 -56V-20M0 -20L-11 0M0 -20L11 0"/><g class="arm La"><path d="M0 -48L-26 -86"/></g><g class="arm Ra"><path d="M0 -48L26 -86"/></g></g></g><g transform="translate(418 322)"><g class="dn d2"><circle class="f" cx="0" cy="-70" r="12"/><path d="M0 -56V-20M0 -20L-11 0M0 -20L11 0"/><g class="arm Lb"><path d="M0 -48L-26 -86"/></g><g class="arm Rb"><path d="M0 -48L26 -86"/></g></g></g><g transform="translate(466 318)"><g class="dn d3"><circle class="f" cx="0" cy="-70" r="12"/><path d="M0 -56V-20M0 -20L-11 0M0 -20L11 0"/><g class="arm La"><path d="M0 -48L-26 -86"/></g><g class="arm Ra"><path d="M0 -48L26 -86"/></g></g></g><g transform="translate(588 320)"><g class="dn d2"><circle class="f" cx="0" cy="-70" r="12"/><path d="M0 -56V-20M0 -20L-11 0M0 -20L11 0"/><g class="arm Lb"><path d="M0 -48L-26 -86"/></g><g class="arm Rb"><path d="M0 -48L26 -86"/></g></g></g><g transform="translate(636 318)"><g class="dn d1"><circle class="f" cx="0" cy="-70" r="12"/><path d="M0 -56V-20M0 -20L-11 0M0 -20L11 0"/><g class="arm La"><path d="M0 -48L-26 -86"/></g><g class="arm Ra"><path d="M0 -48L26 -86"/></g></g></g><g transform="translate(680 321)"><g class="dn d3"><circle class="f" cx="0" cy="-70" r="12"/><path d="M0 -56V-20M0 -20L-11 0M0 -20L11 0"/><g class="arm Lb"><path d="M0 -48L-26 -86"/></g><g class="arm Rb"><path d="M0 -48L26 -86"/></g></g></g>
+</svg><em data-nl="Dansavonden">Soirées dansantes</em><h3>AFTER BALL</h3><p data-nl="Muziek, licht en happy hour. De data verschijnen op <a href='https://www.instagram.com/theballenghien/' target='_blank' rel='noopener' style='color:inherit'>Instagram</a>.">Du son, des lumières et un happy hour. Les dates sont annoncées sur <a href="https://www.instagram.com/theballenghien/" target="_blank" rel="noopener" style="color:inherit">Instagram</a>.</p></article>
     
     <article class="po p-sport"><em>Tennis, hockey…</em><h3 data-nl="Eerste rij">Aux premières loges</h3><p data-nl="In het weekend volgen we het ritme van de wedstrijden.">Le week-end, on vit au rythme des matchs.</p>
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#d9e84a"/><path d="M30 42C92 68 92 132 30 158M170 42C108 68 108 132 170 158" fill="none" stroke="#f6f1e9" stroke-width="9"/></svg></article>
