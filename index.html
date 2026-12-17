@@ -71,8 +71,8 @@ a{color:inherit}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px
 #gl,#gl2{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .copy{position:absolute;left:max(20px,calc(50% - 540px));top:52%;transform:translateY(-50%);width:min(500px,44vw);z-index:2}
 .copy h1,.copy h2{font-size:clamp(2.6rem,5.6vw,4.8rem)}
-.spot{background:linear-gradient(to right,#5c4838 0%,#fff 50%,#5c4838 100%);background-size:200% auto;color:transparent;-webkit-background-clip:text;background-clip:text;animation:spotlightSweep 4.5s linear infinite}
-@keyframes spotlightSweep{0%{background-position:100% center}44%,100%{background-position:0% center}}
+.spot{background:linear-gradient(to right,#5c4838 0%,#fff 50%,#5c4838 100%);background-size:200% auto;color:transparent;-webkit-background-clip:text;background-clip:text;animation:spotlightSweep 2.4s linear infinite}
+@keyframes spotlightSweep{0%{background-position:100% center}83%,100%{background-position:0% center}}
 @media(prefers-reduced-motion:reduce){.spot{animation:none!important;background:none;color:inherit;-webkit-background-clip:border-box}}
 .copy h1 em,.copy h2 em{display:block;font-size:.62em;color:#ffd58f;margin-top:.15em;line-height:1.1}
 .kick{display:block;font:600 .95rem var(--body);color:#ffd58f;margin-bottom:14px}
@@ -90,6 +90,8 @@ a{color:inherit}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--cream)}
 #hero.nogl{height:100svh;min-height:640px}.nogl .step,.nogl .hhint{display:none}
 #hero.nogl{background:linear-gradient(rgba(27,13,6,.7),rgba(27,13,6,.8)),url(img/beers.webp) center/cover}
+#gl3{position:absolute;top:0;right:0;width:56%;height:100%;pointer-events:none;opacity:1}
+@media(max-width:860px){#gl3{left:0;width:100%;top:16%;height:84%}}
 #burger.nogl{height:auto}.nogl canvas,.nogl .tag,.nogl #boutro,.nogl .hint{display:none}.nogl #stage{position:relative;height:60vh}
 @media(max-width:860px){.copy{left:16px;right:16px;width:auto;top:74px;transform:none;text-align:center}.copy h1,.copy h2{font-size:clamp(2.1rem,10.4vw,3.6rem)}.kick{margin-bottom:8px}.copy p{margin:10px auto 14px;font-size:.95rem;line-height:1.45}.copy .btns{justify-content:center}.copy .btn{min-height:44px;padding:0 18px;font-size:.93rem}.tag{font-size:.9rem;gap:6px}.tag::before{width:14px}}
 </style>
@@ -168,6 +170,7 @@ a{color:inherit}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px
 
 <section id="burger">
   <div id="stage">
+    <canvas id="gl3" aria-hidden="true"></canvas>
     <canvas id="gl2" role="img" aria-label="Burger en 3D qui s’ouvre couche par couche" data-alt-nl="Burger in 3D die laag per laag opengaat"></canvas>
     <div class="copy" id="bintro">
       <h2 data-nl="Bacon &amp; Cheese,<em>laag voor laag.</em>">Bacon &amp; Cheese,<em>couche par couche.</em></h2>
@@ -375,6 +378,6 @@ footer{border-top:2px solid var(--espresso);padding-top:20px;font-size:.85rem}
   <footer data-nl="Maquette ter bespreking. Inhoud nog te valideren door The Ball.">Maquette de travail. Contenu à valider par The Ball.</footer>
 </div></section>
 </main>
-<script src="app.js?v=c3157ee2"></script>
+<script src="app.js?v=0f3571c8"></script>
 </body>
 </html>
