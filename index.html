@@ -202,6 +202,15 @@ a{color:inherit}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px
 .p-sport svg{position:absolute;right:-30px;bottom:-30px;width:200px;opacity:.95}
 .p-beer{grid-column:1/-1;color:var(--cream);background:linear-gradient(90deg,rgba(39,20,10,.92),rgba(39,20,10,.45)),url(img/beers.webp) center/cover}
 .p-sport p{position:relative;z-index:1;max-width:58%}
+.p-open{grid-column:1/-1;background:#183641;color:var(--cream);min-height:0;gap:26px;background-image:radial-gradient(circle at 92% 8%,rgba(217,232,74,.22),transparent 30%)}
+.p-open h3{margin:6px 0 10px}.p-open .lead{max-width:62ch;font-size:1.08rem;line-height:1.55}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:rgba(246,241,233,.08);border-radius:16px;padding:16px 18px}
+.facts b{display:block;font:400 clamp(1.6rem,3vw,2.3rem) var(--disp);color:#d9e84a;line-height:1.1}
+.facts span{display:block;font-size:.92rem;margin-top:4px;opacity:.9}
+.p-open .next{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
+.p-open .next p{margin:0}.p-open .btn{background:var(--cream);color:#183641}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.p-open .next .btn{width:100%}}
 @media(max-width:760px){.po{grid-column:1/-1!important;min-height:280px}}
 </style>
 <section id="ambiance"><div class="wrap">
@@ -218,6 +227,16 @@ a{color:inherit}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px
     <article class="po p-sport"><em>Tennis, hockey…</em><h3 data-nl="Eerste rij">Aux premières loges</h3><p data-nl="In het weekend volgen we het ritme van de wedstrijden.">Le week-end, on vit au rythme des matchs.</p>
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#d9e84a"/><path d="M30 42C92 68 92 132 30 158M170 42C108 68 108 132 170 158" fill="none" stroke="#f6f1e9" stroke-width="9"/></svg></article>
     <article class="po p-beer"><em data-nl="Van hier">D'ici</em><h3 data-nl="Lokale bieren, koud getapt">Bières locales, servies bien fraîches</h3><p data-nl="Van twee familiebrouwerijen: Lefebvre en Silly.">Deux brasseries familiales : Lefebvre et Silly.</p></article>
+    <article class="po p-open" id="belgian-open"><div><em data-nl="Rolstoeltennis op wereldniveau">Tennis en fauteuil, niveau mondial</em><h3>Belgian Open</h3>
+      <p class="lead" data-nl="Sinds twee jaar organiseert onze tennisclub de Belgian Open, een van de grote rolstoeltennistoernooien. Elke zomer komen topatleten uit alle hoeken van de wereld naar Edingen, op de site van de Nautisport.">Depuis deux ans, notre club de tennis accueille le Belgian Open, l’un des grands tournois de tennis en fauteuil roulant. Chaque été, des athlètes de haut niveau venus des quatre coins du monde jouent à Enghien, sur le site du Nautisport.</p></div>
+      <ul class="facts">
+        <li><b data-nl="± 20 landen">± 20 pays</b><span data-nl="vertegenwoordigd in 2026">représentés en 2026</span></li>
+        <li><b>1988</b><span data-nl="oprichting van het toernooi">création du tournoi</span></li>
+        <li><b>35 000 $</b><span data-nl="prijzengeld in 2026">de prize money en 2026</span></li>
+        <li><b data-nl="Gratis">Gratuit</b><span data-nl="toegang voor iedereen">entrée pour tout le monde</span></li>
+      </ul>
+      <div class="next"><p data-nl="Volgende editie: van 21 tot 25 juli 2027 in de TC Edingen. Kom na de match iets drinken bij ons.">Prochaine édition : du 21 au 25 juillet 2027 au TC Enghien. Viens boire un verre chez nous après les matchs.</p><a class="btn" href="https://www.belgianopen.be/" target="_blank" rel="noopener" data-nl="Naar de website van het toernooi">Voir le site du tournoi</a></div>
+    </article>
   </div>
 </div></section>
 
