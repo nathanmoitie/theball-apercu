@@ -67,7 +67,7 @@ a{color:inherit}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px
 <main>
 
 <style>
-#hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;color:var(--cream);background:radial-gradient(55% 48% at 73% 62%,rgba(235,128,28,.55),transparent 70%),linear-gradient(160deg,#1b0d06,#3a1d0c 55%,#2a1509)}
+#hero{position:relative;height:420vh;color:var(--cream);background:radial-gradient(55% 48% at 73% 62%,rgba(235,128,28,.55),transparent 70%),linear-gradient(160deg,#1b0d06,#3a1d0c 55%,#2a1509)}
 #gl,#gl2{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .copy{position:absolute;left:max(20px,calc(50% - 540px));top:52%;transform:translateY(-50%);width:min(500px,44vw);z-index:2}
 .copy h1,.copy h2{font-size:clamp(2.6rem,5.6vw,4.8rem)}
@@ -76,22 +76,41 @@ a{color:inherit}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px
 .copy p{margin:18px 0 26px;max-width:38ch}
 .copy .btns{display:flex;flex-wrap:wrap;gap:10px}
 .copy .btn:not(.alt){background:var(--cream);color:var(--espresso)}
-#boutro{opacity:0;visibility:hidden}
+#boutro,.step{opacity:0;visibility:hidden}
+#hstage{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden}
+.hhint{bottom:40px}.step .btns{margin-top:20px}
+@media (prefers-reduced-motion:reduce){#hero{height:100vh;height:100svh;min-height:640px}.hhint{display:none}}
 .tag{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font:italic 600 1.15rem var(--serif);display:flex;align-items:center;gap:10px;pointer-events:none;text-shadow:0 1px 8px rgba(39,20,10,.55)}
 .tag::before{content:"";width:34px;height:2px;background:var(--cream)}
 .hint{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-size:.85rem;pointer-events:none}
 #burger{height:300vh;position:relative;background:linear-gradient(var(--espresso),#5a2c10 30%,#5a2c10 75%,var(--espresso))}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--cream)}
+#hero.nogl{height:100svh;min-height:640px}.nogl .step,.nogl .hhint{display:none}
 #hero.nogl{background:linear-gradient(rgba(27,13,6,.7),rgba(27,13,6,.8)),url(img/beers.webp) center/cover}
 #burger.nogl{height:auto}.nogl canvas,.nogl .tag,.nogl #boutro,.nogl .hint{display:none}.nogl #stage{position:relative;height:60vh}
 @media(max-width:860px){.copy{left:16px;right:16px;width:auto;top:74px;transform:none;text-align:center}.copy h1,.copy h2{font-size:clamp(2.1rem,10.4vw,3.6rem)}.kick{margin-bottom:8px}.copy p{margin:10px auto 14px;font-size:.95rem;line-height:1.45}.copy .btns{justify-content:center}.copy .btn{min-height:44px;padding:0 18px;font-size:.93rem}.tag{font-size:.9rem;gap:6px}.tag::before{width:14px}}
 </style>
 <section id="hero">
-  <canvas id="gl" role="img" aria-label="Une bière et un Spritz en 3D qui trinquent" data-alt-nl="Een biertje en een Spritz in 3D die klinken"></canvas>
-  <div class="copy">
+  <div id="hstage">
+  <canvas id="gl" role="img" aria-label="Une Barbãr versée dans sa chope et un Spritz préparé en 3D" data-alt-nl="Een Barbãr die in zijn pul wordt geschonken en een Spritz in 3D"></canvas>
+  <div class="copy" id="h0">
     <h1 data-nl="<span class='kick'>Bar &amp; resto in Edingen</span>Tijd voor de apero?<em>Altijd bij The Ball.</em>"><span class="kick">Bar &amp; resto à Enghien</span>L’heure de l’apéro&nbsp;?<em>Toujours au Ball.</em></h1>
     <p data-nl="Lokale bieren, spritz en burgers tussen de tennisvelden van de Nautisport.">Bières locales, spritz et burgers entre les terrains de tennis du Nautisport.</p>
     <div class="btns"><a class="btn" href="#reserver" data-nl="Tafel reserveren">Réserver une table</a><a class="btn alt" href="#carte" data-nl="Bekijk de kaart">Voir la carte</a></div>
+  </div>
+  <div class="copy step" id="h1">
+    <h2 data-nl="Barbãr,<em>de blonde met honing.</em>">Barbãr,<em>la blonde au miel.</em></h2>
+    <p data-nl="Van brouwerij Lefebvre, goed koud in haar matte pul.">De la brasserie Lefebvre, bien fraîche dans sa chope givrée.</p>
+  </div>
+  <div class="copy step" id="h2">
+    <h2 data-nl="De Spritz,<em>bubbels en sinaasappel.</em>">Le Spritz,<em>des bulles et une orange.</em></h2>
+    <p data-nl="IJsblokjes, rietje, schijfje. Klaar voor het terras.">Glaçons, paille, rondelle. Prêt pour la terrasse.</p>
+  </div>
+  <div class="copy step" id="h3">
+    <h2 data-nl="Santé!<em>De rest is voor jou.</em>">Santé&nbsp;!<em>La suite, c’est avec toi.</em></h2>
+    <div class="btns"><a class="btn" href="#reserver" data-nl="Tafel reserveren">Réserver une table</a><a class="btn alt" href="#carte" data-nl="Bekijk de kaart">Voir la carte</a></div>
+  </div>
+  <div class="hint hhint" data-nl="Scroll om in te schenken">Fais défiler pour servir</div>
   </div>
 </section>
 
