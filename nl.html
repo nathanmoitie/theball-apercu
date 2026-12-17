@@ -71,6 +71,9 @@ a{color:inherit}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px
 #gl,#gl2{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .copy{position:absolute;left:max(20px,calc(50% - 540px));top:52%;transform:translateY(-50%);width:min(500px,44vw);z-index:2}
 .copy h1,.copy h2{font-size:clamp(2.6rem,5.6vw,4.8rem)}
+.spot{background:linear-gradient(to right,#5c4838 0%,#fff 50%,#5c4838 100%);background-size:200% auto;color:transparent;-webkit-background-clip:text;background-clip:text;animation:spotlightSweep 4.5s linear infinite}
+@keyframes spotlightSweep{0%{background-position:100% center}44%,100%{background-position:0% center}}
+@media(prefers-reduced-motion:reduce){.spot{animation:none!important;background:none;color:inherit;-webkit-background-clip:border-box}}
 .copy h1 em,.copy h2 em{display:block;font-size:.62em;color:#ffd58f;margin-top:.15em;line-height:1.1}
 .kick{display:block;font:600 .95rem var(--body);color:#ffd58f;margin-bottom:14px}
 .copy p{margin:18px 0 26px;max-width:38ch}
@@ -94,7 +97,7 @@ a{color:inherit}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px
 <div id="hstage">
 <canvas aria-label="Een Barbãr die in zijn pul wordt geschonken en een Spritz in 3D" data-alt-fr="Une Barbãr versée dans sa chope et un Spritz préparé en 3D" data-alt-nl="Een Barbãr die in zijn pul wordt geschonken en een Spritz in 3D" id="gl" role="img"></canvas>
 <div class="copy" id="h0">
-<h1 data-fr='&lt;span class="kick"&gt;Bar &amp;amp; resto à Enghien&lt;/span&gt;L’heure de l’apéro ?&lt;em&gt;Toujours au Ball.&lt;/em&gt;' data-nl="&lt;span class='kick'&gt;Bar &amp; resto in Edingen&lt;/span&gt;Tijd voor de apero?&lt;em&gt;Altijd bij The Ball.&lt;/em&gt;"><span class="kick">Bar &amp; resto in Edingen</span>Tijd voor de apero?<em>Altijd bij The Ball.</em></h1>
+<h1 data-fr='&lt;span class="kick"&gt;Bar &amp;amp; resto à Enghien&lt;/span&gt;&lt;span class="spot"&gt;L’heure de l’apéro ?&lt;/span&gt;&lt;em&gt;Toujours au Ball.&lt;/em&gt;' data-nl="&lt;span class='kick'&gt;Bar &amp; resto in Edingen&lt;/span&gt;&lt;span class='spot'&gt;Tijd voor de apero?&lt;/span&gt;&lt;em&gt;Altijd bij The Ball.&lt;/em&gt;"><span class="kick">Bar &amp; resto in Edingen</span><span class="spot">Tijd voor de apero?</span><em>Altijd bij The Ball.</em></h1>
 <p data-fr="Bières locales, spritz et burgers entre les terrains de tennis du Nautisport." data-nl="Lokale bieren, spritz en burgers tussen de tennisvelden van de Nautisport.">Lokale bieren, spritz en burgers tussen de tennisvelden van de Nautisport.</p>
 <div class="btns"><a class="btn" data-fr="Réserver une table" data-nl="Tafel reserveren" href="#reserver">Tafel reserveren</a><a class="btn alt" data-fr="Voir la carte" data-nl="Bekijk de kaart" href="#carte">Bekijk de kaart</a></div>
 </div>
