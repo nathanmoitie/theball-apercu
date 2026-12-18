@@ -320,6 +320,7 @@ label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.9rem
 input,select,textarea{font:400 1rem var(--body);padding:12px;border:2px solid rgba(39,20,10,.18);border-radius:12px;background:#fff;color:var(--espresso);width:100%;min-height:50px}
 .full{grid-column:1/-1}
 .privacy{font-size:.84rem;margin:0}
+label.chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:.88rem;line-height:1.4;cursor:pointer}label.chk input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--orange)}
 #we{background:#ffe4ad;border-radius:12px;padding:12px;font-size:.92rem;margin:0}
 #recap{white-space:pre-wrap;font:400 .95rem/1.6 var(--body);background:#fff;border-radius:14px;padding:18px;margin:16px 0;user-select:all}
 #done .btns{display:flex;flex-wrap:wrap;gap:10px}
@@ -342,8 +343,9 @@ input,select,textarea{font:400 1rem var(--body);padding:12px;border:2px solid rg
       <label for="name"><span data-nl="Naam">Nom</span><input id="name" autocomplete="name" required></label>
       <label for="phone"><span data-nl="Telefoon">Téléphone</span><input id="phone" type="tel" autocomplete="tel" required></label>
       <label for="email"><span data-nl="E-mail (optioneel)">E-mail (facultatif)</span><input id="email" type="email" autocomplete="email"></label>
+      <label for="news" class="full chk"><input type="checkbox" id="news"><span data-nl="Hou me op de hoogte van de avonden, wedstrijden en leuke acties van The Ball per e-mail. Afmelden kan altijd, met één klik.">Tiens-moi au courant des soirées, des matchs et des bons plans du Ball par e-mail. Désinscription possible à tout moment, en un clic.</span></label>
       <label for="note" class="full"><span data-nl="Opmerking">Remarque</span><textarea id="note" rows="2" placeholder="Anniversaire, chaise haute, allergie…" data-ph-nl="Verjaardag, kinderstoel, allergie…"></textarea></label>
-      <p class="full privacy" data-nl="We gebruiken deze gegevens alleen om je reservatie te regelen. <a href='#legal'>Privacy</a>">Ces informations servent uniquement à gérer ta réservation. <a href="#legal">Vie privée</a></p>
+      <p class="full privacy" data-nl="We gebruiken deze gegevens om je reservatie te regelen, en om je nieuws van The Ball te mailen alleen als je het vakje aanvinkt. <a href='#legal'>Privacy</a>">Ces informations servent à gérer ta réservation, et à t’écrire des actus du Ball seulement si tu coches la case. <a href="#legal">Vie privée</a></p>
       <button class="btn full" type="submit" data-nl="Mijn aanvraag klaarzetten">Préparer ma demande</button>
     </form>
     <div id="done" hidden>
@@ -374,10 +376,10 @@ footer{border-top:2px solid var(--espresso);padding-top:20px;font-size:.85rem}
   </div>
   <details id="legal"><summary data-nl="Wettelijke vermeldingen en privacy">Mentions légales et vie privée</summary>
     <p data-nl="The Ball, Nautisport, Pavé de Soignies 36, 7850 Edingen. theballrestobar@gmail.com, 0472 82 68 91. Maatschappelijke naam en ondernemingsnummer: nog aan te vullen.">The Ball, Nautisport, Pavé de Soignies 36, 7850 Enghien. theballrestobar@gmail.com, 0472 82 68 91. Raison sociale et numéro d’entreprise : à compléter.</p>
-    <p data-nl="Reservatie: je naam, telefoonnummer en eventueel je e-mail dienen alleen om je aanvraag te beantwoorden. Deze site bewaart ze niet: jij verstuurt ze zelf per e-mail. Wil je ze laten inzien of wissen, mail ons. Geen reclamecookies; alleen je taalkeuze wordt in je browser bewaard.">Réservation : ton nom, ton téléphone et, si tu le donnes, ton e-mail servent uniquement à répondre à ta demande. Ce site ne les enregistre pas : c’est toi qui les envoies par e-mail. Pour les consulter ou les faire supprimer, écris-nous. Aucun cookie publicitaire ; seul ton choix de langue est mémorisé dans ton navigateur.</p></details>
+    <p data-nl="Reservatie: je naam, telefoonnummer en eventueel je e-mail dienen alleen om je aanvraag te beantwoorden. Deze site bewaart ze niet: jij verstuurt ze zelf per e-mail. Wil je ze laten inzien of wissen, mail ons. Nieuws per e-mail: alleen als je het vakje aanvinkt, met een afmeldlink in elk bericht; om je te laten schrappen, mail ons. Geen reclamecookies; alleen je taalkeuze wordt in je browser bewaard.">Réservation : ton nom, ton téléphone et, si tu le donnes, ton e-mail servent uniquement à répondre à ta demande. Ce site ne les enregistre pas : c’est toi qui les envoies par e-mail. Pour les consulter ou les faire supprimer, écris-nous. Actus par e-mail : seulement si tu coches la case prévue, avec lien de désinscription dans chaque message ; pour te retirer, écris-nous. Aucun cookie publicitaire ; seul ton choix de langue est mémorisé dans ton navigateur.</p></details>
   <footer data-nl="Maquette ter bespreking. Inhoud nog te valideren door The Ball.">Maquette de travail. Contenu à valider par The Ball.</footer>
 </div></section>
 </main>
-<script src="app.js?v=0f3571c8"></script>
+<script src="app.js?v=6728e9a7"></script>
 </body>
 </html>
